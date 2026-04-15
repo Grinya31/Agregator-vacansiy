@@ -1,4 +1,5 @@
 package main;
+import model.Model;
 import model.Provider;
 import vo.Vacancy;
 
@@ -9,32 +10,14 @@ import java.util.Collections;
 import java.util.List;
 
 public class Controller {
-    private final Provider[] providers;
 
-    public Controller(Provider... providers){
-        if (providers.length == 0 ){ throw new IllegalArgumentException();}
-        this.providers = providers;
+    private Model model;
+
+    public Controller(Model model) {
+        if ( model == null ){throw new IllegalArgumentException();}
+        this.model = model;
     }
 
-    @Override
-    public String toString() {
-        return "Controller{" +
-                "providers=" + Arrays.toString(providers) +
-                '}';
-    }
-
-    public void scan() {
-        try{
-        List<Vacancy> list = new ArrayList<>();
-        for (Provider provider : providers){
-            list.addAll(provider.getJavaVacancies("Москва"));}
-        System.out.println(list.size());}
-        catch (NullPointerException e) { System.out.println(Collections.emptyList());
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-
-    }
+    public void onCitySelect(String cityName ) throws IOException {
+        model.selectCity(cityName);}
 }
