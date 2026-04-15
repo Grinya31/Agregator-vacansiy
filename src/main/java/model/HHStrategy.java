@@ -1,5 +1,6 @@
 package model;
 
+import org.jsoup.HttpStatusException;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -17,12 +18,16 @@ public class HHStrategy implements Strategy {
     public List<Vacancy> getVacancies(String searchString) {
         List<Vacancy> list = new ArrayList<>();
         int page = 0;
+        while (true) {
+            try {
 
-        try {
-            do {
                 Document document = getDocument(searchString, page);
 
                 Elements listElements = document.select("div[data-qa='vacancy-serp__vacancy']");
+                if (listElements.isEmpty()) {
+                    System.out.println("На странице " + page + " нет вакансий");
+                    break;
+                }
                 for (Element elem : listElements) {
                     Element titleElem = elem.selectFirst("span[data-qa='serp-item__title-text']");
                     String title = titleElem != null ? titleElem.text() : "Нет названия";
@@ -40,15 +45,24 @@ public class HHStrategy implements Strategy {
 
 
                 }
-                page++;
+                System.out.println("Страница " + page + " обработана, на странице " + listElements.size());
+                page++;}
+            catch (HttpStatusException e) {
+                if (e.getStatusCode() == 404) {
+                    System.out.println("Достигнут конец списка вакансий на странице " + page);
+                    break;
+                } else {
+                    // Другая HTTP ошибка
+                    e.printStackTrace();
+                    break;
+                }
+            } catch (IOException ex) {
+                ex.printStackTrace();
             }
-            while (true);
-
-
-        } catch (IOException ex) {
-            ex.printStackTrace();
         }
-        return list;
+            return list;
+
+
 
     }
     protected Document getDocument( String search, int page) throws IOException {
