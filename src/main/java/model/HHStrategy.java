@@ -40,7 +40,7 @@ public class HHStrategy implements Strategy {
                     Element sitenameElem = elem.selectFirst("div[class='magritte-text___pbpft_5-0-1 magritte-text_max-lines___iNa8I_5-0-1 magritte-text_style-primary___AQ7MW_5-0-1 magritte-text_typography-paragraph-2-regular___VO638_5-0-1']");
                     String siteName = sitenameElem != null ? sitenameElem.text() : "Нет сайта";
                     Element urlElement = elem.selectFirst("a[class='magritte-link___b4rEM_7-1-12 magritte-link_mode_primary___l6una_7-1-12 magritte-link_style_neutral___iqoW0_7-1-12 magritte-link_enable-visited___Biyib_7-1-12']");
-                    String url = urlElement.attr("href").toString();
+                    String url = urlElement != null ? urlElement.attr("href").toString() : "Нет URL";
                     list.add(new Vacancy(title, salary, city, companyName, siteName, url));
 
 
