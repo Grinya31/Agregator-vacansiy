@@ -5,7 +5,7 @@ import view.View;
 import vo.Vacancy;
 import main.Controller;
 
-import java.io.IOException;
+import java.io.*;
 import java.util.List;
 
 public class HtmlView implements View {
@@ -38,7 +38,16 @@ public class HtmlView implements View {
         return null;
     }
 
-    private void updateFile(String str) {
+    private void updateFile(String content) {
+        File file = new File(filePath);
+        try
+                (FileOutputStream fileOutputStream = new FileOutputStream(file)) {
+                fileOutputStream.write(content.getBytes());
+        }
+        catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }
 
