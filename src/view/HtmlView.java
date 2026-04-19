@@ -10,18 +10,38 @@ import java.util.List;
 
 public class HtmlView implements View {
     private Controller controller;
+    private final String filePath = "./4.JavaCollections/src/" + this.getClass().getPackage().getName()+ "/vacancies.html";
+
+
     @Override
-    public void update(List<Vacancy> vacancies) { for ( Vacancy vacancy : vacancies){
-        System.out.println(vacancy.getTitle());}
-        System.out.println(vacancies.size());
+    public void update(List<Vacancy> vacancies) {
+        try{
+        String content = getUpdatedFileContent(vacancies);
+        updateFile(content);}
+        catch (Exception e) {
+            e.printStackTrace();
+        }
 
     }
 
     @Override
-    public void setController(Controller controller) { this.controller = controller;}
+    public void setController(Controller controller) {
+        this.controller = controller;
+    }
 
     @Override
-    public void userCitySelectEmulationMethod() throws IOException { controller.onCitySelect("Красноярск");};}
+    public void userCitySelectEmulationMethod() throws IOException {
+        controller.onCitySelect("Красноярск");
+    }
+
+    private String getUpdatedFileContent(List<Vacancy> list) {
+        return null;
+    }
+
+    private void updateFile(String str) {
+    }
+}
+
 
 
 
