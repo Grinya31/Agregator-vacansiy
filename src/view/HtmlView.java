@@ -14,7 +14,7 @@ import java.util.List;
 
 public class HtmlView implements View {
     private Controller controller;
-    private final String filePath = "src/view/backup.html";
+    private final String filePath = "src/view/vacancies.html";
 
 
     @Override
@@ -67,8 +67,9 @@ public class HtmlView implements View {
                 // Заполняем ссылку и название
                 Element link = newRow.selectFirst("a");
                 if (link != null) {
-                    link.text(vacancy.getTitle());
-                    link.attr("href", vacancy.getUrl());
+                    link.text(vacancy.getTitle());  // Текст ссылки (название вакансии)
+                    link.attr("href", vacancy.getUrl());  // URL для перехода
+
                 }
 
                 // Заполняем город
