@@ -1,0 +1,78 @@
+[33mcommit c0a8e3b045c4083f66da4eeaeb500ad6791930c3[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Fri Apr 24 17:38:19 2026 +0300
+
+    Создал еще одну стратегию попоиску вакансии на харбр карьере
+
+[33mcommit 4195fb464034ca9523705fac14ce2d484f989df9[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Thu Apr 23 18:27:05 2026 +0300
+
+    добавил шаблон для вакансиий, в HtmlView реализовал метод getUpdateFileContent ( добавляет вакансии в vacancies.html
+
+[33mcommit 6df87170ae74dc36a7e8896937c68cfee0d5a171[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Sun Apr 19 22:09:40 2026 +0300
+
+    Написал метод updateFile
+
+[33mcommit cb1a736787233c7c1f0dfd1b658ac3ba45401cd6[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Sun Apr 19 21:57:14 2026 +0300
+
+    Добавил в HtmlView два метода и относительный путь к файлу vacancies.html
+
+[33mcommit 9f85f2c7a8f59a1fda7ed6875858d1c64c978fd8[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Sun Apr 19 21:13:02 2026 +0300
+
+    В HHStategy переделал немного код элемента URL.
+    Создал файлы vacancies.html и backup.html
+
+[33mcommit 52177ec3a0781748dc7cea4e5e200a10383b8cf7[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Wed Apr 15 16:59:31 2026 +0300
+
+    В классе Controller поменял реализацию ( создал приватное поле model, метод для получения вакансии из модели в определенном городе), в HtmlView дабил метод для представления вакансий в определенном городе, в Agregator переписал код создал провайдера, представление, и модель
+
+[33mcommit c2f99660bb1da263d300b27ae7cf3ee9f52cc857[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Wed Apr 15 14:26:15 2026 +0300
+
+    создал клас Model в него получаю список провайдеров и view, получаю все вакансии с сайтов и обновляю список вакансий
+
+[33mcommit 9ce0e35750a61c046fd6e1d0999cb947a27115c0[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Wed Apr 15 14:06:43 2026 +0300
+
+    Создал класс HTMLView и интерфейс View для представления списка вакансий
+
+[33mcommit f1802d98ee659ca5c7b65ccc72ed404fb0766cce[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Wed Apr 15 12:12:02 2026 +0300
+
+    Обработал в HHStrategy ошибку с последней страницей если статус запроса 404 и вариант если на странице нет вакансий
+
+[33mcommit c6024314db0730b6ca726fa476c1a993db21cf01[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Sun Apr 12 19:05:38 2026 +0300
+
+    Добавил метод для получения страницы, используя этот метод прохожу по всем страницам
+
+[33mcommit 6dec71bc309b0822253256723d7153e8347a7d03[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Sun Apr 12 18:22:04 2026 +0300
+
+    Создал класс Vacancy, создал стратегию для работы с HH, в методе добавляю все вакансии с полученного HTML документа
+
+[33mcommit b786b1627e7f5c93ceb73c3939ed9fafa530914d[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Thu Feb 26 15:51:05 2026 +0300
+
+    Создал класс Vacancy, создал стратегию для работы с HH, в методе добавляю все вакансии с полученного HTML документа
+
+[33mcommit ff19821bdc5572c084d9f3a7bb4a001b99e4a459[m
+Author: Alexandr Grigoryev <grishanewman@mail.ru>
+Date:   Thu Feb 26 13:44:59 2026 +0300
+
+    start of the project
