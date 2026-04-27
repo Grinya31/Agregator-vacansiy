@@ -9,15 +9,6 @@ public class Vacancy {
     private String siteName;
     private String url;
 
-    public Vacancy(String title, String salary, String city, String companyName, String siteName, String url) {
-        this.title = title;
-        this.salary = salary;
-        this.city = city;
-        this.companyName = companyName;
-        this.siteName = siteName;
-        this.url = url;
-    }
-
     public String getTitle() {
         return title;
     }
